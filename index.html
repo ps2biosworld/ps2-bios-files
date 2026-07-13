@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PS2 BIOS Files: Formats and What Each One Does </title>
+<title>PS2 BIOS Files: Formats and What Each One Does</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0d0a14; color: #dcd4e6; line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
@@ -18,7 +18,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helve
 .container h2 { font-size: 26px; font-weight: 600; color: #a370f7; margin: 56px 0 24px; padding-left: 16px; border-left: 4px solid #a370f7; line-height: 1.35; }
 .container h2:first-of-type { margin-top: 20px; }
 .container code { background: #251a30; color: #a370f7; padding: 3px 8px; border-radius: 4px; font-family: "SF Mono", Monaco, Consolas, monospace; font-size: 15px; }
-.container pre { background: #150d20; border: 1px solid rgba(163, 112, 247, 0.15); border-radius: 8px; padding: 18px 22px; margin: 24px 0; overflow-x: auto; border-left: 3px solid #a370f7; }
 .container ul, .container ol { margin: 20px 0 28px; padding-left: 24px; }
 .container ul li, .container ol li { margin-bottom: 10px; padding-left: 6px; }
 .container ul li::marker, .container ol li::marker { color: #a370f7; }
@@ -29,11 +28,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helve
 .container table tr:last-child td { border-bottom: none; }
 .callout { background: #170e22; border-left: 4px solid #a370f7; border-radius: 6px; padding: 20px 24px; margin: 32px 0; }
 .callout strong { color: #a370f7; }
-.readmore { background: #150d20; border: 1px solid rgba(163, 112, 247, 0.15); border-radius: 8px; padding: 22px 26px; margin-top: 48px; }
-.readmore h3 { color: #fff; font-size: 18px; margin-bottom: 14px; }
-.readmore ul { list-style: none; padding-left: 0; margin: 0; }
-.readmore li { padding: 8px 0; border-bottom: 1px solid rgba(163, 112, 247, 0.08); }
-.readmore li:last-child { border-bottom: none; }
 @media (max-width: 680px) { .hero { padding: 70px 20px 50px; } .hero h1 { font-size: 32px; } .container { padding: 40px 20px 60px; } .container h2 { font-size: 22px; } }
 </style>
 </head>
@@ -76,15 +70,25 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helve
 
   <p>The .nvm file stores system settings like language, time zone, and parental controls. Without it, the emulator resets your preferences every launch. The .erom file contains DVD player firmware. Without it, older DVD-Video PS2 games may fail to play. The .rom1 file holds secondary data needed for full game compatibility. Skipping any of these files causes hard-to-diagnose issues.</p>
 
-  <h2>3. Never Rename These Files</h2>
+  <h2>3. Where These Files Come From</h2>
+
+  <p>Every file in a proper BIOS dump comes from a real PlayStation 2 console. When someone "dumps" their PS2, they use a homebrew tool like ps2dumper to read the firmware chip and extract every component. This means the file authenticity ties directly to a specific physical console. A file from a fat model SCPH-39001 is not the same as one from a slim SCPH-90001, even though both are USA region.</p>
+
+  <p>The verification process on any trusted site checks that the extracted files match known reference hashes. If you have never come across the concept before, the <a href="https://ps2-bios-guide.infinityfreeapp.com/">beginner explainer</a> covers what a BIOS actually is and why emulators cannot include it.</p>
+
+  <h2>4. Never Rename These Files</h2>
 
   <p>Emulators like PCSX2 and AetherSX2 look for exact filenames. If you rename <code>scph70012.bin</code> to <code>ps2_bios.bin</code>, PCSX2 will refuse to detect it — even if the file is in the correct folder. The BIOS list stays empty and you get "no BIOS selected" errors.</p>
 
   <div class="callout">
-    <strong>Rule:</strong> Extract the ZIP, keep every file together, keep every filename exactly as provided, and point your emulator at the folder — not the ZIP file, not a renamed copy.
+    <strong>Rule:</strong> Extract the ZIP, keep every file together, keep every filename exactly as provided, and point your emulator at the folder — not the ZIP file, not a renamed copy. Why file integrity matters so much is covered in the <a href="https://codywood.codeberg.page/verified-bios-for-ps2/">verified BIOS files guide</a>.
   </div>
 
-  <h2>4. Where PCSX2 Expects the Files</h2>
+  <h2>5. Regional Variations</h2>
+
+  <p>The same BIOS file structure appears in every region — but the contents differ. USA (NTSC-U) dumps behave differently from Europe (PAL) dumps. This matters because a PAL BIOS drives video output at 50Hz while an NTSC BIOS runs at 60Hz. This timing difference is baked into the firmware itself. The <a href="https://ps2-bios-pal.vercel.app/">PAL technical guide</a> covers the 50Hz timing in detail and explains when you actually need a PAL BIOS versus when you can get by with NTSC.</p>
+
+  <h2>6. Where PCSX2 Expects the Files</h2>
 
   <p>PCSX2 scans a single folder for all BIOS files. You set this folder in <strong>Settings &gt; BIOS</strong>. Default locations are:</p>
 
@@ -96,15 +100,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helve
   </ul>
 
   <p>You can use any folder you like — just point PCSX2 at it after copying the files in.</p>
-
-  <div class="readmore">
-    <h3>Continue reading</h3>
-    <ul>
-      <li><a href="https://alexmercer.codeberg.page/verified-bios-for-ps2">Why verified BIOS files matter</a></li>
-      <li><a href="#">PS2 BIOS PAL region complete guide</a></li>
-      <li><a href="#">PS2 BIOS for Europe: PAL region breakdown</a></li>
-    </ul>
-  </div>
 
 </div>
 
